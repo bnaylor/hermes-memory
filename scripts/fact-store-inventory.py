@@ -261,7 +261,9 @@ def format_stats(stats: dict) -> str:
     if stats["most_retrieved"]:
         lines += ["", "**Top retrieved:**"]
         for r in stats["most_retrieved"]:
-            content = r["content"][:80]
+            content = " ".join(r["content"].split())
+            if len(content) > 80:
+                content = content[:79].rstrip() + "…"
             lines.append(f"  - [{r['retrieval_count']}×] {content}")
 
     return "\n".join(lines)
